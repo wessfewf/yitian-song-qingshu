@@ -1,0 +1,6 @@
+interface:
+  display_name: "倚天·正文修改"
+  short_description: "依据明确审查意见最小范围修改正文并执行连续性回归检查"
+  default_prompt: "使用 $yitian-revision-executor 按已确认意见修改当前正文。"
+policy:
+  allow_implicit_invocation: true
