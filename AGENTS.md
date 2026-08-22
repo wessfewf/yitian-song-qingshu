@@ -2,7 +2,9 @@
 
 ## 仓库级 Skill 入口
 
-Chat版或其他支持仓库级 Skill 的代理收到任务时，先读取 `.agents/skills/README.md`，再按任务路由加载最少的一组 Skill。不要一次性读取全部 Skill、全部旧规划或全部人物台账。
+本仓库 `.agents/skills/` 仅供 Chat 版通过 GitHub 仓库连接读取和执行。Chat 版收到任务时，先读取 `.agents/skills/README.md`，再按任务路由加载最少的一组 Skill；不要一次性读取全部 Skill、全部旧规划或全部人物台账。
+
+Codex 本地任务不得因仓库中存在 `.agents/skills/` 而自动加载这些 Skill，也不得把它们安装到 Codex 本地技能目录。Codex 继续按本地审查、归档与专项 Skill 流程执行；只有用户在当次任务中明确要求定点读取某个仓库 Skill 时，才可例外读取。
 
 收到“写正文”“续写本章”或“按章纲成稿”等请求时，必须完整读取 `.agents/skills/yitian-chapter-writing/SKILL.md`，再按其中的省力读取规则加载当前阶段基线、上一章必要部分和本章触发的专项台账。正文主 Skill 已内置对白自然度前置闸门；对白不得先按问答记录方式生成，再依赖事后润色补救。
 
