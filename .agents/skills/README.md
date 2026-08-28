@@ -14,10 +14,17 @@
 
 | 任务 | 必读 Skill | 条件追加 |
 | --- | --- | --- |
-| 创作、续写或整体重写单章正文 | `yitian-chapter-writing` | 需要实质塑造主要人物时加 `yitian-character-portrayal`；正式战斗承担重要剧情功能时加 `yitian-combat-writing`；人物关系发生实质变化时加 `yitian-character-relationship`；命中原著关键节点或待核疑点时加 `yitian-canon-butterfly` |
-| 规划后续、逐章章纲、阶段大纲或调整走向 | `yitian-plot-planning` | 关系线发生实质转变时加 `yitian-character-relationship`；进入原著关键节点或出现明确疑点时加 `yitian-canon-butterfly`；需要细化正式大战的胜负、调度或空间过程时加 `yitian-combat-writing` |
-| 按明确意见修改正文局部问题 | `yitian-revision-executor` | 涉及实际修改人物对白、语言、神态、动作、判断、处事、战斗人格、高压反应或明确的人设失真时，加 `yitian-character-portrayal`；不默认追加 `yitian-chapter-writing`；仅在正式战斗结构、关系实质变化或原著疑点确实需要专项处理时，分别追加对应专项 Skill |
+| 创作、续写或整体重写单章正文 | `yitian-chapter-writing` | 重要对白、谈判、谋划、多人议事、智斗、审问、试探或情报汇报承担明显剧情功能时，加 `yitian-dialogue-writing`；需要实质塑造主要人物时加 `yitian-character-portrayal`；正式战斗承担重要剧情功能时加 `yitian-combat-writing`；人物关系发生实质变化时加 `yitian-character-relationship`；命中原著关键节点或待核疑点时加 `yitian-canon-butterfly` |
+| 规划后续、逐章章纲、阶段大纲或调整走向 | `yitian-plot-planning` | 关系线发生实质转变时加 `yitian-character-relationship`；进入原著关键节点或出现明确疑点时加 `yitian-canon-butterfly`；需要细化正式大战的胜负、调度或空间过程时加 `yitian-combat-writing`；不加载 `yitian-dialogue-writing` |
+| 按明确意见修改正文局部问题 | `yitian-revision-executor` | 用户指出机械对白、字段问答、汇报感、会议纪要感、明知故问或配角只给主角递话时，加 `yitian-dialogue-writing`；涉及实际修改人物对白、语言、神态、动作、判断、处事、战斗人格、高压反应或明确的人设失真时，加 `yitian-character-portrayal`；不默认追加 `yitian-chapter-writing`；仅在正式战斗结构、关系实质变化或原著疑点确实需要专项处理时，分别追加对应专项 Skill |
 | 只审查、不修改 | 依项目 `AGENTS.md` 与 `16_审校规则.md` 执行 | 普通审章不自动加载人物表现 Skill；明确审查人物是否写崩、对白是否符合人物、人物是否同声同气，或神态、动作、处事是否符合人物时，可加 `yitian-character-portrayal`；不因本目录存在而自动调用正文创作或修改 Skill |
+
+## 对白专项按需路由
+
+- 完整正文只有在重要对白或相关场景承担明显剧情功能、需要专项处理时，才追加 `yitian-dialogue-writing`。章节中仅仅有人说话、出现普通寒暄、简短口令或少量功能性短答，不触发该 Skill。
+- 规划任务只确定对话目标、人物立场、冲突、必要信息和结果，不提前施工完整对白，因此不加载 `yitian-dialogue-writing`。
+- 用户明确要求修改机械对白等局部问题时，以 `yitian-revision-executor` 为主 Skill，条件追加 `yitian-dialogue-writing`。最终即使输出整章干净版，也不得据此改成 `yitian-chapter-writing` 主导。
+- `yitian-dialogue-writing` 负责一场对话的信息流、目的和结构；`yitian-character-portrayal` 负责具体人物怎样说、怎样判断、怎样反应，并通过其 `references/INDEX.md` 定向读取实际需要的人物卡；`yitian-character-relationship` 仍只负责当前关系阶段和变化边界。各专项按需组合，不因加载一个便自动加载全部人物卡或其他专项。
 
 主 Skill 由用户要求的交付物决定，不能因为内容中“出现人物、打斗或原著角色”就自动叠加专项 Skill。专项 Skill 只有在其专门判断会实际改变方案或正文时才加载；通用因果、战力、人物反应和信息边界检查由当前主 Skill 自行完成。
 

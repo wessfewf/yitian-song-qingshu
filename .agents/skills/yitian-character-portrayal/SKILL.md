@@ -64,11 +64,12 @@ description: 为《倚天：我宋青书，执掌武当》的正文创作或修�
 ## 与其他 Skill 的分工
 
 - `yitian-chapter-writing`：正文主流程、因果、信息边界、节奏和对白自然度；本 Skill 为其中真正需要塑造的人物提供表现差异。
+- `yitian-dialogue-writing`：重要对白场景的信息流、交流目的、多人结构和主动权变化；本 Skill 负责具体人物怎样说、怎样判断、怎样反应，并按需读取人物卡。人物口吻正确不代表对白结构自然，对白结构自然也不能覆盖人物卡。
 - `yitian-character-relationship`：当前关系是什么、允许推进到哪里以及需要什么积累；本 Skill 负责把该关系阶段表现成具体语言、动作和判断。
 - `yitian-combat-writing`：战力成立条件、空间、轮次、阵法和调度；本 Skill 只补充战斗中由人格造成的打法选择，不决定胜负数值。
 - `yitian-canon-butterfly`：原著事实与蝴蝶效应的定点核对；本 Skill 不自行考据原著节点。
 
-同一场景可按实际需要组合 Skill，但不能因加载一个专项 Skill 而自动加载所有人物卡。
+同一场景可按实际需要组合 Skill，但不能因加载一个专项 Skill 而自动加载所有人物卡。`yitian-dialogue-writing` 判断具体人物需要实质表现时，按现有路由追加本 Skill，再由本 Skill 通过 `references/INDEX.md` 定向读取人物卡；对白 Skill 不得硬编码人物卡路径或另建人物口吻体系。
 
 ## 使用人物卡
 
