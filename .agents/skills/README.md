@@ -14,10 +14,14 @@
 
 | 任务 | 必读 Skill | 条件追加 |
 | --- | --- | --- |
-| 创作或续写单章正文 | `yitian-chapter-writing` | 有正式战斗时加 `yitian-combat-writing`；涉及原著关键节点或待核疑点时加 `yitian-canon-butterfly`；人物关系发生实质变化时加 `yitian-character-relationship` |
-| 规划章节、阶段大纲或调整后续走向 | `yitian-plot-planning` | 涉及人物／感情线时加 `yitian-character-relationship`；涉及原著节点时加 `yitian-canon-butterfly`；规划大战时加 `yitian-combat-writing` |
-| 按明确意见修改正文 | `yitian-revision-executor` | 按问题类型追加正文、人物、战斗或原著专项 Skill |
+| 创作、续写或整体重写单章正文 | `yitian-chapter-writing` | 正式战斗承担重要剧情功能时加 `yitian-combat-writing`；命中原著关键节点或待核疑点时加 `yitian-canon-butterfly`；人物关系发生实质变化时加 `yitian-character-relationship` |
+| 规划后续、逐章章纲、阶段大纲或调整走向 | `yitian-plot-planning` | 关系线发生实质转变时加 `yitian-character-relationship`；进入原著关键节点或出现明确疑点时加 `yitian-canon-butterfly`；需要细化正式大战的胜负、调度或空间过程时加 `yitian-combat-writing` |
+| 按明确意见修改正文局部问题 | `yitian-revision-executor` | 不默认追加 `yitian-chapter-writing`；仅在正式战斗结构、关系实质变化或原著疑点确实需要专项处理时，分别追加对应专项 Skill |
 | 只审查、不修改 | 依项目 `AGENTS.md` 与 `16_审校规则.md` 执行 | 不因本目录存在而自动调用正文创作或修改 Skill |
+
+主 Skill 由用户要求的交付物决定，不能因为内容中“出现人物、打斗或原著角色”就自动叠加专项 Skill。专项 Skill 只有在其专门判断会实际改变方案或正文时才加载；通用因果、战力、人物反应和信息边界检查由当前主 Skill 自行完成。
+
+用户指出局部问题并要求修改时，`yitian-revision-executor` 始终是主 Skill。需要沿用正文 Skill 的通用因果或战力标准时，只定向参考其“本项目正文落地硬标准”的相关条目，不切换主路由；只有用户要求脱离现稿整体重写一章时，才以 `yitian-chapter-writing` 为主。
 
 ## 人物口吻按需读取
 
@@ -25,7 +29,7 @@
 
 ## 完整正文默认篇幅
 
-- 用户要求创作、续写、补写或改写一章完整正文时，必须走 `yitian-chapter-writing` 的固定字数流程。
+- 用户要求从头创作、续写、补写或整体重写一章完整正文时，必须走 `yitian-chapter-writing` 的固定字数流程。依据明确意见做局部修订时仍走 `yitian-revision-executor`，即使交付形式是干净整章。
 - 用户本次没有另定篇幅时，以约 2500 字为目标，2400—2700 字均属正常交付区间；该字数包含正文标点符号。
 - 用户本次明确给出字数、区间或上限时，以本次要求覆盖默认值。
 - 完整正文交付后必须附字数统计；短片段、章纲、讨论、审查意见和局部台词修改不触发这一要求。
