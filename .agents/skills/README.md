@@ -14,18 +14,24 @@
 
 | 任务 | 必读 Skill | 条件追加 |
 | --- | --- | --- |
-| 创作、续写或整体重写单章正文 | `yitian-chapter-writing` | 正式战斗承担重要剧情功能时加 `yitian-combat-writing`；命中原著关键节点或待核疑点时加 `yitian-canon-butterfly`；人物关系发生实质变化时加 `yitian-character-relationship` |
+| 创作、续写或整体重写单章正文 | `yitian-chapter-writing` | 需要实质塑造主要人物时加 `yitian-character-portrayal`；正式战斗承担重要剧情功能时加 `yitian-combat-writing`；人物关系发生实质变化时加 `yitian-character-relationship`；命中原著关键节点或待核疑点时加 `yitian-canon-butterfly` |
 | 规划后续、逐章章纲、阶段大纲或调整走向 | `yitian-plot-planning` | 关系线发生实质转变时加 `yitian-character-relationship`；进入原著关键节点或出现明确疑点时加 `yitian-canon-butterfly`；需要细化正式大战的胜负、调度或空间过程时加 `yitian-combat-writing` |
-| 按明确意见修改正文局部问题 | `yitian-revision-executor` | 不默认追加 `yitian-chapter-writing`；仅在正式战斗结构、关系实质变化或原著疑点确实需要专项处理时，分别追加对应专项 Skill |
-| 只审查、不修改 | 依项目 `AGENTS.md` 与 `16_审校规则.md` 执行 | 不因本目录存在而自动调用正文创作或修改 Skill |
+| 按明确意见修改正文局部问题 | `yitian-revision-executor` | 涉及实际修改人物对白、语言、神态、动作、判断、处事、战斗人格、高压反应或明确的人设失真时，加 `yitian-character-portrayal`；不默认追加 `yitian-chapter-writing`；仅在正式战斗结构、关系实质变化或原著疑点确实需要专项处理时，分别追加对应专项 Skill |
+| 只审查、不修改 | 依项目 `AGENTS.md` 与 `16_审校规则.md` 执行 | 普通审章不自动加载人物表现 Skill；明确审查人物是否写崩、对白是否符合人物、人物是否同声同气，或神态、动作、处事是否符合人物时，可加 `yitian-character-portrayal`；不因本目录存在而自动调用正文创作或修改 Skill |
 
 主 Skill 由用户要求的交付物决定，不能因为内容中“出现人物、打斗或原著角色”就自动叠加专项 Skill。专项 Skill 只有在其专门判断会实际改变方案或正文时才加载；通用因果、战力、人物反应和信息边界检查由当前主 Skill 自行完成。
 
 用户指出局部问题并要求修改时，`yitian-revision-executor` 始终是主 Skill。需要沿用正文 Skill 的通用因果或战力标准时，只定向参考其“本项目正文落地硬标准”的相关条目，不切换主路由；只有用户要求脱离现稿整体重写一章时，才以 `yitian-chapter-writing` 为主。
 
-## 人物口吻按需读取
+局部修改涉及某人物的直接对白、语言风格、神态、动作、判断方式、处事方式、正式战斗中的人格选择、高压反应，或明确的“人物不像本人／人物写崩／人物同声同气”等问题时，以 `yitian-revision-executor` 为主并追加 `yitian-character-portrayal`。只按 `references/INDEX.md` 读取本次实际需要修改的人物卡；人物只被提及或修改内容与人物表现无关时不触发，也不得因此读取全部人物卡或自动加载完整 `yitian-chapter-writing`。
 
-宋青书或赵敏在正文中有直接台词时，`yitian-chapter-writing` 才读取对应口吻参考。只被提及、被转述或作为幕后行动者时不读。其他人物依据归档正文、人物台账、身份和现场关系处理，不建立全人物常驻口吻库。
+普通因果、战力、错字和综合审章不自动加载 `yitian-character-portrayal`。用户明确要求专项检查某人物是否写崩、对白是否符合人物、多个人物是否同声同气，或神态、动作、判断、处事是否符合人物时，才追加该 Skill，并只读取被检查人物卡。若相关卡仍标记为 `pending-evidence`，必须明确原著证据尚未建立，不得凭常识、影视印象、百科或模糊记忆完成原著人格审查。
+
+## 人物表现按需读取
+
+正文需要重要直接对白、关键决策、人格化动作或神态、正式战斗中的性格选择、谈判冲突或高压反应时，追加 `yitian-character-portrayal`。先确定实质表现人物集合，再由其 `references/INDEX.md` 定向读取对应人物卡；未触发人物不得读取，创作中临时增加重要表现时必须先补读再写。人物只被提及、转述命令、背景站场或只有不承担辨识功能的普通短答时不触发。
+
+`yitian-character-portrayal` 负责“怎么说、怎么动、怎么判断、怎么表现”；`yitian-character-relationship` 负责“当前关系是什么、允许推进到哪里”。二者可以在关系实质变化的正文中组合，但不得互相复制人物实时关系或稳定表现资料。
 
 ## 完整正文默认篇幅
 
