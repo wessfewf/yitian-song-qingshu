@@ -1,0 +1,88 @@
+{
+  "required_files": [
+    "AGENTS.md",
+    "当前创作状态.md",
+    "已确认待兑现.md",
+    "废弃设定索引.md",
+    "资料台账索引.md",
+    "正文主体manifest.txt",
+    ".agents/skills/README.md",
+    "07_人物实时状态表.md",
+    "08_人物知情范围表.md",
+    "09_人物关系变化表.md",
+    "10_伤势与恢复记录.md",
+    "11_武功与修炼进度表.md",
+    "12_伏笔埋设回收表.md",
+    "checks/README.md",
+    "checks/project_rules.json",
+    "tools/check_project.py"
+  ],
+  "hard_body_markers": [
+    {
+      "id": "todo-marker",
+      "pattern": "(?m)^\\s*(TODO|FIXME)\\b"
+    },
+    {
+      "id": "merge-conflict",
+      "pattern": "(?m)^(<<<<<<< .+|=======|>>>>>>> .+)$"
+    },
+    {
+      "id": "unresolved-editor-note",
+      "pattern": "(?m)^\\s*(\\[|【)(待核|待补|待改|待确认|TODO|FIXME)"
+    },
+    {
+      "id": "html-editor-note",
+      "pattern": "(?im)<!--\\s*(TODO|FIXME|待核|待补|待改|待确认)"
+    }
+  ],
+  "semantic_watch": [
+    {
+      "id": "ji-shishu",
+      "pattern": "纪师叔",
+      "min_chapter": 1,
+      "message": "本项目宋青书对纪晓芙固定称‘六婶’；若此称谓来自其他人物关系，人工确认后可保留。"
+    },
+    {
+      "id": "yang-buhui",
+      "pattern": "杨不悔",
+      "min_chapter": 1,
+      "message": "本时间线杨不悔不存在；若只是原著记忆、历史假设或明确否定句，可保留，否则检查旧线是否复活。"
+    },
+    {
+      "id": "twelve-holy-flame-tokens",
+      "pattern": "十二枚圣火令|另一组六枚圣火令|第二组六枚圣火令",
+      "min_chapter": 168,
+      "message": "现行设定只有中土历史上遗失并已收回的六枚圣火令，没有第二组。"
+    },
+    {
+      "id": "zhao-min-still-captive",
+      "pattern": "赵敏.{0,20}(俘虏|被押|押着|看押|囚禁)",
+      "min_chapter": 187,
+      "message": "186章白沙渡后赵敏已回王府；若是回顾其旧俘虏状态可保留，否则检查时点。"
+    },
+    {
+      "id": "song-qingshu-old-realm",
+      "pattern": "宋青书.{0,24}绝顶上段|绝顶上段.{0,24}宋青书",
+      "min_chapter": 149,
+      "message": "149章起宋青书已为宗师下段；若是回顾早期境界可保留，否则检查旧快照倒灌。"
+    },
+    {
+      "id": "shi-huolong-wrong-twelve-palms",
+      "pattern": "史火龙.{0,36}(十二掌.{0,12}(错|错误|错版|残次)|补齐.{0,12}十二掌)",
+      "min_chapter": 189,
+      "message": "史火龙原有十二掌都是真降龙；完整传承归还是补回失传六掌，不是修正十二掌。"
+    },
+    {
+      "id": "shi-huolong-injury-from-last-six",
+      "pattern": "史火龙.{0,48}(最后六掌|后六掌).{0,24}(受伤|旧伤|内伤|练伤)",
+      "min_chapter": 189,
+      "message": "史火龙旧伤源于内力不足强练真十二掌，不是因为补练后六掌。"
+    },
+    {
+      "id": "system-overreach",
+      "pattern": "系统.{0,30}(导航|精确地址|凶手姓名|直接告诉.{0,8}凶手|精确路线)",
+      "min_chapter": 1,
+      "message": "系统不能导航、报精确地址、凶手姓名或解决路线；若正文是在明确否定这些能力，人工确认即可。"
+    }
+  ]
+}
