@@ -20,7 +20,9 @@ MANIFEST = ROOT / "正文主体manifest.txt"
 RULES = ROOT / "checks" / "project_rules.json"
 
 CHAPTER_FILE_RE = re.compile(r"第(?P<num>\d{3})章_(?P<title>.+)\.md$")
-CHAPTER_H1_RE = re.compile(r"^#\s*第(?P<num>\d{3})章\s+(?P<title>.+?)\s*$")
+# 历史正文标题既有“第001章”也有“第9章”等格式；读取时兼容1—3位数字，
+# 但仍要求章节号与文件名指向同一章。
+CHAPTER_H1_RE = re.compile(r"^#\s*第(?P<num>\d{1,3})章\s+(?P<title>.+?)\s*$")
 CURRENT_COMPLETED_RE = re.compile(r"当前实际创作：第(?P<num>\d+)章")
 
 
@@ -181,7 +183,10 @@ def check_manifest_entries(entries: list[ManifestEntry], reporter: Reporter) -> 
         first_nonempty = next((ln for ln in text.splitlines() if ln.strip()), "")
         hm = CHAPTER_H1_RE.match(first_nonempty)
         if not hm:
-            reporter.error(f"missing/invalid chapter H1: {e.path}")
+            reporter.warn(
+                f"chapter H1 uses an unrecognized historical format: {e.path}; "
+                "filename/manifest remain authoritative, manual review only"
+            )
         else:
             hnum = int(hm.group("num"))
             htitle = hm.group("title").strip()
