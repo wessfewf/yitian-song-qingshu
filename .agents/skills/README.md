@@ -6,9 +6,11 @@
 
 当前默认分工是：
 
-- **Codex**：正文主创，根据最新仓库状态、上一章、下一章施工卡和必要 Skill／人物卡直接成稿，并由用户在 Codex 侧继续修改；
-- **ChatGPT**：剧情讨论、正式归档、连续性数据库维护、当前快照和下一章施工卡；
+- **Codex**：正文主创，根据最新仓库状态、上一章、下一章施工卡和必要 Skill／人物卡直接成稿，并由用户在 Codex 侧继续修改；用户明确交代仓库施工任务时，也按既定规格实际新建／修改 Skill 文件、README／索引、检查路径、运行验证和检查 diff；
+- **ChatGPT**：剧情讨论、正式归档、连续性数据库维护、当前快照和下一章施工卡；同时负责 Skill 的方法设计、职责边界、结构和施工规格；
 - **Work**：阶段总审与大范围研究。
+
+Skill 开发按上述分工衔接，不让 ChatGPT 与 Codex 各自重新设计同一个 Skill。
 
 Skill只负责“怎么做”，不保存实时剧情状态。
 
@@ -16,7 +18,7 @@ Skill只负责“怎么做”，不保存实时剧情状态。
 | --- | --- | --- |
 | 新写一章、按施工卡成稿、续写或补写正文、整体重新创作 | [chapter-writing](yitian-chapter-writing/SKILL.md) | 完整创作默认配合 [jinyong-style](yitian-jinyong-style/SKILL.md) 的传统武侠文风；用户本轮另给临时文风 Skill 时按用户最新指定执行。片段续写只处理片段 |
 | 局部修订、执行用户修改意见、基于现稿整章精修或去AI味 | [revision-executor](yitian-revision-executor/SKILL.md) | 按明确问题补对白、人物、文风等专项；不要把局部修改擅自扩大成剧情重写 |
-| 章纲、后续讨论、阶段规划或改线 | [plot-planning](yitian-plot-planning/SKILL.md) | 关系变化、复杂战斗、具体原著疑点按需处理，不施工全套对白或文风 |
+| 章纲、后续讨论、阶段规划或改线 | [plot-planning](yitian-plot-planning/SKILL.md) | 下一章构思、施工纲、连续章节规划、阶段规划、改线默认结合 [serial-pacing](yitian-serial-pacing/SKILL.md) 复核；用户反馈拖、流水账、没大事、没压迫感、爽点不足／单一、重要人物一直不出现时必须结合。仍由 plot-planning 统一调整规划；关系变化、复杂战斗、具体原著疑点按需处理，不施工全套对白或文风 |
 | 只评价、审查或复核 | [审校规则](../../16_审校规则.md) | 指定对白／人物／文风评价时读对应专项，保持只读模式，不生成替换稿，除非用户明确要求 |
 
 ## 新章正文的默认读取包
@@ -34,8 +36,11 @@ Skill只负责“怎么做”，不保存实时剧情状态。
 
 普通章默认直接写，不要求先生成一份完整大纲给用户确认；阶段开篇／收束、重大人物登场、大战、突破、死亡、重大感情节点、重大传承、多伏笔集中回收等关键章，可使用 ChatGPT 另做的详细施工指令。
 
+按已确认施工卡写正文时，chapter-writing 不再额外默认加载 serial-pacing，避免在正文端重新规划剧情。
+
 ## 专项何时值得读取
 
+- [serial-pacing](yitian-serial-pacing/SKILL.md)：由 plot-planning 在上述规划任务中默认配合调用，复核连续章节功能去重、可删除测试、压力形态变化、读者回报分配、信息／人物兑现、章尾现实条件和战争线节奏；不写正文、不决定人物性格、原著事实或战力，不作为第二个规划主流程。只讨论单个剧情事实、人物动机或局部可能性且不涉及章节分配时，不必加载。
 - [dialogue-writing](yitian-dialogue-writing/SKILL.md)：用户要求对白专项，或重要交流的信息组织、关系互动、谈判试探确需细化；普通短答、礼貌问话和出现多人不单独触发。
 - [character-portrayal](yitian-character-portrayal/SKILL.md)：新写关键决策、重要对白或高压反应需要明确人物差异，或修改／评价确有口吻与人格问题。仅按索引读取相关人物卡；错字、标点及不改变人物表现的小修不触发。
 - [character-relationship](yitian-character-relationship/SKILL.md)：关系发生实质转变或用户专项检查推进边界。稳定关系的日常互动不自动触发。
