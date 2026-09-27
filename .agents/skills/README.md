@@ -20,7 +20,10 @@ Skill只负责“怎么做”，不保存实时剧情状态。**施工卡正文�
 | 新写一章、按施工卡成稿、续写或补写正文、整体重新创作 | [chapter-writing](yitian-chapter-writing/SKILL.md) | 完整创作默认配合 [jinyong-style](yitian-jinyong-style/SKILL.md) 的传统武侠文风；用户本轮另给临时文风 Skill 时按用户最新指定执行。片段续写只处理片段 |
 | 局部修订、执行用户修改意见、基于现稿整章精修或去AI味 | [revision-executor](yitian-revision-executor/SKILL.md) | 按明确问题补对白、人物、文风等专项；不要把局部修改擅自扩大成剧情重写 |
 | 章纲、后续讨论、阶段规划或改线 | [plot-planning](yitian-plot-planning/SKILL.md) | 下一章构思、施工纲、连续章节规划、阶段规划、改线默认结合 [serial-pacing](yitian-serial-pacing/SKILL.md) 复核；用户反馈拖、流水账、没大事、没压迫感、爽点不足／单一、重要人物一直不出现时必须结合。仍由 plot-planning 统一调整规划；关系变化、复杂战斗、具体原著疑点按需处理，不施工全套对白或文风 |
+| 单独起、改章节名 | [revision-executor](yitian-revision-executor/SKILL.md) | 只处理题名，读取 [章节命名](yitian-chapter-writing/references/chapter-titles.md)；不重写正文、不自动改已归档文件 |
 | 只评价、审查或复核 | [审校规则](../../16_审校规则.md) | 指定对白／人物／文风评价时读对应专项，保持只读模式，不生成替换稿，除非用户明确要求 |
+
+规划或施工卡需要题名时，直接引用 [章节命名](yitian-chapter-writing/references/chapter-titles.md) 给暂名；成稿端复核。只评价标题沿用上表只读入口，不启动修订；本附页不构成第二个主流程。
 
 ## 新章正文的默认读取包
 
