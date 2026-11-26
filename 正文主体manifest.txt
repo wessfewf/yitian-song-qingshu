@@ -1,4 +1,4 @@
-# body-manifest-version=v0.9.136
+# body-manifest-version=v0.9.137
 # format=relative_path|bytes|legacy_non_whitespace_characters_or_dash|sha256
 第一卷_断指之前/正文/第001章_俞岱岩未归.md|6747|2182|4b7305f081ce262803401ea20c86d45ee501421207e89b8ce31e398b608d7451
 第一卷_断指之前/正文/第002章_命运改写.md|6217|2014|46bdeb9fb29e6afd9679fc178297697c1e5156e3f6a62fd9b5f9b36a934d3ba4
@@ -180,3 +180,5 @@
 正文/第301章_龙王的买卖.md|7044|2327|4d21440358545cbe4521a691cf9992ece0c0bca5fda6789f7998ee9fe00e9095
 正文/第302章_不必过秤了.md|6781|2240|a9a171b253a6d88c2787b9316cdcfaa31c276946f2ac2092a426697153e199dc
 正文/第303章_这一船银子.md|7015|2322|3c6c7653bacbdb86d705bb8daa2fbb91c0b32739b2ff6ea0be13b30f90c619ba
+正文/第304章_这封信，我替你送.md|7877|2598|42c303e4272502f7b3f89b703f5f7e0d5ebe52ad89a28fbf8b5a6b16df61585a
+正文/第305章_开门见江.md|8133|2682|925aa4742aa8a88d17b63aec8c0af5af5d8c4806fe1cd36a03e78d4985a2036d
